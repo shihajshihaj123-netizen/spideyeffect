@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man: Brand New Day — Thrissur Fans Premiere</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8001C;
+    --red2: #ff1a35;
+    --blue: #0B1A5C;
+    --gold: #FFD000;
+    --bg: #070A12;
+    --surface: #0F1422;
+    --surface2: #151B2E;
+    --border: rgba(232,0,28,0.25);
+    --text: #EEF0F8;
+    --muted: #6B7294;
+    --avail-bg: #0A1F0A;
+    --avail-br: #22C55E;
+    --sel-bg: #1A1500;
+    --sel-br: #FFD000;
+    --bkd-bg: #1F0A0A;
+    --bkd-br: #EF4444;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── ANIMATED WEB BG ── */
+  .bg-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 10%, rgba(232,0,28,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 85% 85%, rgba(11,26,92,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 50% 50%, rgba(255,208,0,0.03) 0%, transparent 70%);
+  }
+
+  canvas#web {
+    position: fixed; inset: 0;
+    opacity: 0.06; pointer-events: none; z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: relative; z-index: 10;
+    background: linear-gradient(180deg, rgba(232,0,28,0.12) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 20px 22px;
+    text-align: center;
+  }
+
+  .fdfs-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--red); color: #fff;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 3px;
+    padding: 5px 14px; border-radius: 2px;
+    margin-bottom: 14px;
+    box-shadow: 0 0 20px rgba(232,0,28,0.5);
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%,100% { box-shadow: 0 0 20px rgba(232,0,28,0.5); }
+    50% { box-shadow: 0 0 40px rgba(232,0,28,0.9), 0 0 60px rgba(232,0,28,0.3); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 96px);
+    line-height: 0.85;
+    letter-spacing: 3px;
+  }
+
+  .hero-title .line1 { color: #fff; }
+  .hero-title .line2 {
+    background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
+    background-size: 200%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+  .tagline {
+    font-family: 'Rajdhani', sans-serif; font-weight: 600;
+    font-size: clamp(13px, 2.5vw, 18px);
+    letter-spacing: 6px; color: var(--gold);
+    margin-top: 8px;
+    text-shadow: 0 0 20px rgba(255,208,0,0.4);
+  }
+
+  .event-pills {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px; margin-top: 18px;
+  }
+
+  .pill {
+    background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 100px; padding: 7px 16px;
+    font-family: 'Rajdhani', sans-serif; font-weight: 600;
+    font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pill b { color: var(--text); }
+
+  /* ── CONTAINER ── */
+  .container {
+    position: relative; z-index: 5;
+    max-width: 1080px; margin: 0 auto;
+    padding: 24px 14px 120px;
+  }
+
+  /* ── SCREEN ── */
+  .screen-wrap { text-align: center; margin-bottom: 28px; }
+  .screen-arc {
+    display: inline-block;
+    border-top: 3px solid var(--red);
+    border-radius: 0 0 60% 60% / 0 0 30px 30px;
+    padding: 10px 100px 8px;
+    background: linear-gradient(180deg, rgba(232,0,28,0.1) 0%, transparent 100%);
+    font-family: 'Rajdhani', sans-serif; font-weight: 700;
+    font-size: 10px; letter-spacing: 8px; color: var(--muted);
+    box-shadow: 0 -8px 30px rgba(232,0,28,0.15);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; justify-content: center;
+    gap: 20px; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .leg { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .leg-dot {
+    width: 22px; height: 22px; border-radius: 4px; border: 2px solid;
+    flex-shrink: 0;
+  }
+  .leg-dot.a { background: var(--avail-bg); border-color: var(--avail-br); }
+  .leg-dot.s { background: var(--sel-bg); border-color: var(--sel-br); }
+  .leg-dot.b { background: var(--bkd-bg); border-color: var(--bkd-br); }
+
+  /* ── PRICE SECTION DIVIDER ── */
+  .sec-head {
+    text-align: center;
+    margin: 24px 0 14px;
+  }
+  .sec-head-inner {
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .sec-head-line {
+    height: 1px; width: 60px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15));
+  }
+  .sec-head-line.r { background: linear-gradient(90deg, rgba(255,255,255,0.15), transparent); }
+  .sec-name {
+    font-family: 'Rajdhani', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: 4px; color: var(--muted);
+    text-transform: uppercase;
+  }
+  .sec-price {
+    background: var(--gold); color: #000;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700;
+    font-size: 13px; padding: 2px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── SEAT GRID ── */
+  .seat-grid { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+
+  .seat-row {
+    display: flex; align-items: center; gap: 3px;
+  }
+
+  .row-lbl {
+    font-family: 'Rajdhani', sans-serif; font-weight: 700;
+    font-size: 12px; color: var(--red);
+    width: 20px; text-align: center; flex-shrink: 0;
+  }
+
+  .aisle { width: 18px; flex-shrink: 0; }
+
+  .seat {
+    width: 27px; height: 27px;
+    border-radius: 4px 4px 3px 3px;
+    border: 1.5px solid var(--avail-br);
+    background: var(--avail-bg);
+    color: #4ade80;
+    font-size: 8.5px; font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s, background 0.12s, box-shadow 0.12s;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .seat.sofa-seat { width: 32px; font-size: 8px; }
+
+  .seat:hover:not(.booked) {
+    transform: translateY(-3px) scale(1.08);
+    border-color: var(--sel-br);
+    background: var(--sel-bg);
+    color: var(--gold);
+    box-shadow: 0 6px 16px rgba(255,208,0,0.3);
+  }
+
+  .seat.selected {
+    background: var(--sel-bg);
+    border-color: var(--sel-br);
+    color: var(--gold);
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 6px 16px rgba(255,208,0,0.35);
+  }
+
+  .seat.booked {
+    background: var(--bkd-bg);
+    border-color: var(--bkd-br);
+    color: #EF4444; cursor: not-allowed;
+    opacity: 0.55; transform: none;
+  }
+
+  .row-gap { height: 14px; }
+
+  /* ── STICKY BAR ── */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--surface2);
+    border-top: 2px solid var(--red);
+    padding: 12px 20px;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.6);
+  }
+
+  .bar-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  .bar-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; line-height: 1; color: #fff;
+  }
+  .bar-count sub {
+    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    color: var(--muted); display: block; margin-top: -4px;
+    font-weight: 400;
+  }
+
+  .bar-seats {
+    font-size: 12px; color: rgba(255,255,255,0.65);
+    max-width: 260px; line-height: 1.5;
+  }
+
+  .bar-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px; color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .btn-book {
+    background: var(--red);
+    color: #fff; border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px;
+    padding: 13px 40px; border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(232,0,28,0.45);
+    transition: all 0.2s;
+  }
+  .btn-book:hover:not(:disabled) {
+    background: var(--red2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(232,0,28,0.65);
+  }
+  .btn-book:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  /* ── MODAL ── */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.88); z-index: 200;
+    align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .overlay.on { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 28px;
+    width: 100%; max-width: 440px;
+    animation: pop 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes pop {
+    from { opacity:0; transform: scale(0.92) translateY(16px); }
+    to   { opacity:1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-head {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px; color: var(--red);
+    letter-spacing: 2px; margin-bottom: 4px;
+  }
+  .modal-sub {
+    font-size: 13px; color: var(--gold);
+    font-weight: 500; margin-bottom: 22px;
+  }
+
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 7px; padding: 12px 14px;
+    color: var(--text); font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(232,0,28,0.18);
+  }
+
+  .modal-btns { display: flex; gap: 10px; margin-top: 22px; }
+
+  .btn-cancel {
+    flex: 1; background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--muted); padding: 12px;
+    border-radius: 7px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600; font-size: 16px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-cancel:hover { border-color: var(--muted); color: var(--text); }
+
+  .btn-go {
+    flex: 2; background: linear-gradient(135deg, var(--red), #a50015);
+    border: none; color: #fff; padding: 12px;
+    border-radius: 7px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700; font-size: 18px; letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(232,0,28,0.35);
+    transition: all 0.2s;
+  }
+  .btn-go:hover { background: linear-gradient(135deg, var(--red2), var(--red)); transform: translateY(-1px); }
+
+  /* ── SUCCESS ── */
+  .success-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92); z-index: 300;
+    align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .success-overlay.on { display: flex; }
+
+  .success-box {
+    background: var(--surface);
+    border: 1px solid #22C55E;
+    border-radius: 14px;
+    padding: 36px 28px; max-width: 420px; width: 100%;
+    text-align: center;
+    animation: pop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .sp-icon { font-size: 60px; display: block; margin-bottom: 14px; }
+
+  .success-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px; color: #22C55E;
+    letter-spacing: 2px; margin-bottom: 8px;
+  }
+
+  .success-desc {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.65; margin-bottom: 16px;
+  }
+
+  .success-seats-box {
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 8px; padding: 12px 16px;
+    font-weight: 600; font-size: 14px;
+    color: #4ade80; margin-bottom: 22px;
+    line-height: 1.6;
+  }
+
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff;
+    text-decoration: none; padding: 14px 28px;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700;
+    font-size: 18px; letter-spacing: 1px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  }
+  .wa-btn:hover { background: #1db954; transform: translateY(-2px); }
+
+  .fine-print {
+    font-size: 11px; color: var(--muted);
+    margin-top: 14px; line-height: 1.6;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    display: none; position: fixed;
+    top: 18px; left: 50%; transform: translateX(-50%);
+    background: var(--red); color: #fff;
+    padding: 11px 22px; border-radius: 8px;
+    font-weight: 600; font-size: 13px;
+    z-index: 9999; white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(232,0,28,0.45);
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn {
+    from { opacity:0; top:4px; }
+    to   { opacity:1; top:18px; }
+  }
+
+  @media (max-width:580px) {
+    .seat { width: 21px; height: 21px; font-size: 7px; }
+    .seat.sofa-seat { width: 25px; }
+    .aisle { width: 10px; }
+    .seat-row { gap: 2px; }
+    .row-lbl { width: 16px; font-size: 10px; }
+    .sticky-bar { flex-direction: column; align-items: stretch; }
+    .btn-book { text-align: center; }
+    .bar-left { justify-content: space-between; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="web"></canvas>
+<div class="bg-layer"></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ───── HEADER ───── -->
+<header class="header">
+  <div class="fdfs-tag">🕷 FDFS &nbsp;·&nbsp; FANS PREMIERE</div>
+  <div class="hero-title">
+    <div class="line1">Spider-Man</div>
+    <div class="line2">Brand New Day</div>
+  </div>
+  <div class="tagline">Thrissur Premiere</div>
+  <div class="event-pills">
+    <div class="pill">🎬 <b>JOS THEATRE</b></div>
+    <div class="pill">📍 <b>Thrissur</b></div>
+    <div class="pill">⏰ <b>FDFS — First Day First Show</b></div>
+    <div class="pill">🎟 Max <b>6 tickets / person</b></div>
+  </div>
+</header>
+
+<!-- ───── MAIN ───── -->
+<div class="container">
+
+  <div class="screen-wrap">
+    <div class="screen-arc">🎥 &nbsp; S C R E E N &nbsp; 🎥</div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot a"></div> Available</div>
+    <div class="leg"><div class="leg-dot s"></div> Selected</div>
+    <div class="leg"><div class="leg-dot b"></div> Booked</div>
+  </div>
+
+  <!-- SOFA -->
+  <div class="sec-head">
+    <div class="sec-head-inner">
+      <div class="sec-head-line"></div>
+      <span class="sec-name">SOFA</span>
+      <span class="sec-price">₹260</span>
+      <div class="sec-head-line r"></div>
+    </div>
+  </div>
+  <div class="seat-grid" id="grid-SF"></div>
+
+  <!-- CLUB -->
+  <div class="sec-head" style="margin-top:28px">
+    <div class="sec-head-inner">
+      <div class="sec-head-line"></div>
+      <span class="sec-name">CLUB</span>
+      <span class="sec-price">₹200</span>
+      <div class="sec-head-line r"></div>
+    </div>
+  </div>
+  <div class="seat-grid" id="grid-CLUB"></div>
+
+</div>
+
+<!-- ───── STICKY BAR ───── -->
+<div class="sticky-bar">
+  <div class="bar-left">
+    <div class="bar-count" id="barCount">0 <sub>seats selected</sub></div>
+    <div class="bar-seats" id="barSeats">—</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <div class="bar-price" id="barPrice">₹0</div>
+    <button class="btn-book" id="btnBook" disabled onclick="openModal()">BOOK NOW</button>
+  </div>
+</div>
+
+<!-- ───── BOOKING MODAL ───── -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="modal-head">Confirm Booking</div>
+    <div class="modal-sub" id="modalSeats"></div>
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="inp-name" placeholder="Your full name" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label>Mobile Number</label>
+      <input type="tel" id="inp-phone" placeholder="+91 XXXXX XXXXX" maxlength="13" autocomplete="tel" />
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-go" onclick="confirmBooking()">Confirm &amp; Join Group →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── SUCCESS OVERLAY ───── -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <span class="sp-icon">🕷️</span>
+    <div class="success-title">Booking Confirmed!</div>
+    <p class="success-desc">Your seats are locked for the<br><strong>Spider-Man Fans Premiere — Thrissur</strong>.<br>Join the WhatsApp group with your details below.</p>
+    <div class="success-seats-box" id="successInfo"></div>
+    <a class="wa-btn" id="waLink" href="#" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.553 4.107 1.517 5.834L.057 23.75c-.083.328.239.632.569.533l6.086-1.595A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.795 9.795 0 01-5.012-1.374l-.36-.213-3.724.976 1.002-3.618-.234-.372A9.817 9.817 0 012.182 12C2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/>
+      </svg>
+      Join WhatsApp Group
+    </a>
+    <p class="fine-print">Screenshot your seat details before joining.<br>Tap anywhere outside to close this window.</p>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  CONFIG
+// ═══════════════════════════════════════════
+const WA_GROUP = "https://chat.whatsapp.com/ByzE8WA7arzF7b6qK4iHFr?mode=gi_t";
+const MAX_TIX  = 6;
+const PRICE    = { SF: 260, CL: 200 };
+
+// ═══════════════════════════════════════════
+//  CANVAS WEB ANIMATION
+// ═══════════════════════════════════════════
+(function() {
+  const c = document.getElementById('web');
+  const ctx = c.getContext('2d');
+  function resize() { c.width = innerWidth; c.height = innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const cx = () => c.width/2, cy = () => 0;
+  const lines = 12, rings = 7;
+  function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 0.6;
+    const ox = cx(), oy = cy();
+    const maxR = Math.max(c.width, c.height) * 1.2;
+    for(let i=0;i<lines;i++){
+      const a = (Math.PI / (lines-1)) * i;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(ox + Math.cos(a)*maxR*1.2, oy + Math.sin(a)*maxR*1.2);
+      ctx.stroke();
+    }
+    for(let r=1;r<=rings;r++){
+      const rad = (maxR / rings) * r;
+      ctx.beginPath();
+      ctx.arc(ox, oy, rad, 0, Math.PI);
+      ctx.stroke();
+    }
+  }
+  draw();
+  window.addEventListener('resize', draw);
+})();
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let selected = new Set();
+let booked   = new Set();
+
+function loadBooked() {
+  try {
+    const d = localStorage.getItem('spiderman_jos_booked');
+    if (d) booked = new Set(JSON.parse(d));
+  } catch(e){}
+}
+function saveBooked() {
+  localStorage.setItem('spiderman_jos_booked', JSON.stringify([...booked]));
+}
+
+// ═══════════════════════════════════════════
+//  SEAT HELPERS
+// ═══════════════════════════════════════════
+function mkId(sec, row, num) {
+  return `${sec}|${row}|${String(num).padStart(2,'0')}`;
+}
+function mkLabel(sec, row, num) {
+  const n = String(num).padStart(2,'0');
+  return sec === 'SF' ? `SF-${n}` : `${row}${n}`;
+}
+
+function toggleSeat(id, sec) {
+  if (booked.has(id)) return;
+  if (selected.has(id)) {
+    selected.delete(id);
+  } else {
+    if (selected.size >= MAX_TIX) {
+      showToast(`Max ${MAX_TIX} tickets per person!`);
+      return;
+    }
+    selected.add(id);
+  }
+  document.getElementById(id)?.classList.toggle('selected', selected.has(id));
+  updateBar();
+}
+
+function updateBar() {
+  const n = selected.size;
+  document.getElementById('barCount').innerHTML = `${n} <sub>seat${n===1?'':'s'} selected</sub>`;
+  document.getElementById('btnBook').disabled = n === 0;
+  let total = 0, labels = [];
+  selected.forEach(id => {
+    const [sec, row, num] = id.split('|');
+    total += PRICE[sec];
+    labels.push(mkLabel(sec, row, num));
+  });
+  labels.sort();
+  document.getElementById('barSeats').textContent = n ? labels.join(', ') : '—';
+  document.getElementById('barPrice').textContent = `₹${total}`;
+}
+
+// ═══════════════════════════════════════════
+//  BUILD SEAT ELEMENT
+// ═══════════════════════════════════════════
+function mkSeat(id, sec, displayLabel, isSofa) {
+  const el = document.createElement('div');
+  el.id = id;
+  el.className = 'seat' + (isSofa ? ' sofa-seat' : '');
+  el.textContent = displayLabel;
+  if (booked.has(id)) el.classList.add('booked');
+  el.addEventListener('click', () => toggleSeat(id, sec));
+  return el;
+}
+function mkAisle() {
+  const d = document.createElement('div'); d.className='aisle'; return d;
+}
+function mkRowLbl(t) {
+  const d = document.createElement('div'); d.className='row-lbl'; d.textContent=t; return d;
+}
+
+// ═══════════════════════════════════════════
+//  SF ROW
+//  Layout: [18-15] gap [14-05] gap [04-01]
+// ═══════════════════════════════════════════
+function buildSF() {
+  const grid = document.getElementById('grid-SF');
+  const row  = document.createElement('div'); row.className = 'seat-row';
+  row.appendChild(mkRowLbl('SF'));
+  const blocks = [
+    [18,17,16,15],
+    null,
+    [14,13,12,11,10,9,8,7,6,5],
+    null,
+    [4,3,2,1]
+  ];
+  blocks.forEach(blk => {
+    if (!blk) { row.appendChild(mkAisle()); return; }
+    blk.forEach(n => {
+      row.appendChild(mkSeat(mkId('SF','SF',n), 'SF', String(n).padStart(2,'0'), true));
+    });
+  });
+  grid.appendChild(row);
+}
+
+// ═══════════════════════════════════════════
+//  CLUB ROWS A–M
+//  Each row: [22-18] gap [17-06] gap [05-01]
+//  Row M right block: only [05]
+//  Gap between I and J
+// ═══════════════════════════════════════════
+const CLUB_ROWS = ['A','B','C','D','E','F','G','H','I',null,'J','K','L','M'];
+
+function buildClub() {
+  const grid = document.getElementById('grid-CLUB');
+  CLUB_ROWS.forEach(rowKey => {
+    if (!rowKey) {
+      const sp = document.createElement('div'); sp.className='row-gap'; grid.appendChild(sp); return;
+    }
+    const row = document.createElement('div'); row.className='seat-row';
+    row.appendChild(mkRowLbl(rowKey));
+
+    const rightBlock = rowKey === 'M' ? [5] : [5,4,3,2,1];
+    const blocks = [
+      [22,21,20,19,18], null,
+      [17,16,15,14,13,12,11,10,9,8,7,6], null,
+      rightBlock
+    ];
+    blocks.forEach(blk => {
+      if (!blk) { row.appendChild(mkAisle()); return; }
+      blk.forEach(n => {
+        row.appendChild(mkSeat(mkId('CL',rowKey,n), 'CL', String(n).padStart(2,'0'), false));
+      });
+    });
+    grid.appendChild(row);
+  });
+}
+
+// ═══════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════
+function openModal() {
+  if (!selected.size) return;
+  let labels=[], total=0;
+  selected.forEach(id => {
+    const [sec,row,num]=id.split('|');
+    labels.push(mkLabel(sec,row,num));
+    total+=PRICE[sec];
+  });
+  labels.sort();
+  document.getElementById('modalSeats').textContent =
+    `${labels.join(', ')}  ·  ₹${total}`;
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-phone').value='';
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal() { document.getElementById('modal').classList.remove('on'); }
+
+function confirmBooking() {
+  const name  = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  if (!name)  { showToast('Please enter your name'); return; }
+  if (!phone || phone.replace(/\D/g,'').length < 10)
+    { showToast('Please enter a valid mobile number'); return; }
+
+  // Lock seats
+  let labels=[], total=0;
+  selected.forEach(id => {
+    const [sec,row,num]=id.split('|');
+    labels.push(mkLabel(sec,row,num));
+    total+=PRICE[sec];
+    booked.add(id);
+    const el=document.getElementById(id);
+    if(el){ el.classList.remove('selected'); el.classList.add('booked'); }
+  });
+  labels.sort();
+  saveBooked();
+
+  // WhatsApp message pre-filled
+  const msg = encodeURIComponent(
+    `🕷️ *Spider-Man: Brand New Day*\n` +
+    `🎬 Thrissur Fans Premiere — JOS Theatre (FDFS)\n\n` +
+    `🎟️ Seat(s): *${labels.join(', ')}*\n` +
+    `💰 Total: ₹${total}\n` +
+    `👤 Name: ${name}\n` +
+    `📱 Mobile: ${phone}`
+  );
+
+  document.getElementById('successInfo').innerHTML =
+    `<strong>${labels.join(', ')}</strong><br>` +
+    `₹${total} &nbsp;·&nbsp; ${name} &nbsp;·&nbsp; ${phone}`;
+  document.getElementById('waLink').href = WA_GROUP;
+
+  selected.clear(); updateBar(); closeModal();
+  document.getElementById('successOverlay').classList.add('on');
+}
+
+// ═══════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════
+let _toastTimer;
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.display='block';
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>{ t.style.display='none'; }, 3000);
+}
+
+// ═══════════════════════════════════════════
+//  CLOSE SUCCESS ON OUTSIDE CLICK
+// ═══════════════════════════════════════════
+document.getElementById('successOverlay').addEventListener('click', function(e){
+  if (e.target===this) this.classList.remove('on');
+});
+document.getElementById('modal').addEventListener('click', function(e){
+  if (e.target===this) closeModal();
+});
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+loadBooked();
+buildSF();
+buildClub();
+updateBar();
+</script>
+</body>
+</html>
